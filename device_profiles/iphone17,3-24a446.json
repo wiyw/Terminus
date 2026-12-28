@@ -1,0 +1,96 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00b708150",
+    "bulk_read_ack_data_base": "0xfffffff00b7f61d0",
+    "bulk_read_control_base": "0xfffffff00b708218",
+    "bulk_read_data_base": "0xfffffff00b7f62cc",
+    "host_vm_info64_control_base": "0xfffffff00b708128",
+    "host_vm_info64_data_base": "0xfffffff00b7f6030",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x4994000",
+    "scratch_base": "0xfffffff00b701000",
+    "scratch_size": "0x3000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00ab48000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00b95ca80",
+    "trace_ring_counter": "0xfffffff00b974a80"
+  },
+  "ane_interface": "com.apple.driver.AppleH16ANEInterface",
+  "build": "24A446",
+  "evidence": {
+    "ane_planar_assignment_array_offset": "0x2c",
+    "ane_planar_assignment_store_candidate": "0xfffffff008c75ed0 (str xzr, [x12,#0x2c]! in helper 0xfffffff008c75c80; exact equivalent not proven)",
+    "ane_planar_consumer": "0xfffffff008c5e910",
+    "ane_planar_consumer_callsite": "0xfffffff008c5d8d4",
+    "ane_planar_consumer_stack_frame_size": "0x250",
+    "ane_planar_context_planes": [
+      251,
+      252
+    ],
+    "ane_planar_helper": "0xfffffff008c747fc",
+    "ane_planar_helper_callsite": "0xfffffff008c601c0",
+    "ane_planar_helper_stack_frame_size": "0x2b0",
+    "ane_planar_output_stack_offset": "0xd0",
+    "ane_planar_result_planes": [
+      237,
+      238
+    ],
+    "ane_read_context_register": "x19",
+    "ane_read_count_load": "0xfffffff008c5da88",
+    "ane_read_count_store": "0xfffffff008c5da90",
+    "ane_read_envelope_link_offset": "0x2718",
+    "ane_read_gate_branch": "0xfffffff008c5da98",
+    "ane_read_high_store": "0xfffffff008c5dae0",
+    "ane_read_low_store": "0xfffffff008c5dad8",
+    "ane_read_post_object_link_offset": "0x2710",
+    "ane_read_result_copy": "0xfffffff008c5dad0",
+    "ane_read_result_register": "x26",
+    "ane_text_exec_base": "0xfffffff008c1fda0",
+    "ane_zero_store": "0xfffffff008c602f4 (bf0318f8: STUR XZR, [X29,#-0x80])",
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "graphics_data_base": "0xfffffff00b958058",
+    "graphics_data_size": "0x1ca48",
+    "host_cache_counts": {
+      "bulk": 4,
+      "host_vm_info64": 104,
+      "read_ack": 12
+    },
+    "host_stats_signature": "0xfffffff00abc39fc",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 11,
+    "scratch_derivation": "final page-aligned 0x3000 bytes of the writable __KLDDATA segment tail above its last section and file-backed data: __bss ends 0xfffffff00b700301, the segment tail runs to __DATA at 0xfffffff00b704000, and scratch covers 0xfffffff00b701000..0xfffffff00b704000",
+    "scratch_xrefs": "zword xrefs reported 0 statically encoded references at each page start (quick_decode_scan; partial function index)",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_max_saved_register": "x24",
+    "write_max_saved_register_offset": "0x270",
+    "write_max_sink_planes": [
+      93,
+      94
+    ],
+    "write_max_umax_store": "0xfffffff008c6039c (080340f969fa40f90865c99a080300f9)",
+    "zero_redirect_planes": [
+      103,
+      104
+    ],
+    "zero_sink_planes": [
+      105,
+      106
+    ],
+    "zero_template": "zero_h18_template.hwx (source subtype 11)"
+  },
+  "kernel_sha256": "fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95",
+  "machine": "iPhone17,3",
+  "notes": [
+    "Derived from the local 27.0.1 24A446 restore IPSW; no runtime validation yet.",
+    "H16 ANE caller chain retains the H18 carrier geometry found on iPhone19,2: reads at planes 237/238, UMAX writes at 93/94, bounded zero at 105/106, and zero redirects at 103/104.",
+    "hwx subtype 11 and zero_h18_template are inferred from the shared 24A446 build and H18 geometry; zero_h18_template's source header subtype is 11, so it is only accepted when hwxCPUSubtype is 11.",
+    "Scratch is unused zero-fill padding in __KLDDATA, outside every section and above the file-backed end of the segment; static xref scan is partial."
+  ],
+  "runtime_validated": false,
+  "schema": 1,
+  "status": "candidate",
+  "templates_validated": false
+}
